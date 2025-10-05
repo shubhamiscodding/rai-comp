@@ -4,6 +4,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 // --- Placeholder for Icons ---
+// In a real app, you would use an icon library like 'react-icons'
 const Icon = ({ name }) => (
   <div className="w-5 h-5 bg-teal-400 mr-3 rounded-sm"></div>
 );
@@ -11,13 +12,13 @@ const Icon = ({ name }) => (
 export default function Sidebar() {
   const location = useLocation();
 
+  // --- Links now match your core feature list ---
   const mainNavLinks = [
     { name: 'Dashboard', path: '/dashboard', icon: 'grid' },
     { name: 'Resume Builder', path: '/resume-builder', icon: 'file-text' },
-    { name: 'Find Jobs', path: '/find-jobs', icon: 'briefcase' },
+    { name: 'Resume Analyzer', path: '/resume-analyzer', icon: 'search' },
     { name: 'Cover Letter', path: '/cover-letter', icon: 'mail' },
-    { name: 'Interview AI', path: '/interview-ai', icon: 'message-square' },
-    { name: 'Billing', path: '/billing', icon: 'credit-card' },
+    { name: 'Career Roadmap', path: '/career-roadmap', icon: 'map' },
   ];
 
   const bottomNavLinks = [
@@ -26,7 +27,8 @@ export default function Sidebar() {
   ];
 
   const NavLink = ({ name, icon, path }) => {
-    const isActive = location.pathname === path;
+    // This logic highlights the link even on sub-pages (e.g., /resume-builder/create)
+    const isActive = location.pathname.startsWith(path);
 
     return (
       <Link
@@ -49,7 +51,7 @@ export default function Sidebar() {
       <div className="px-6 py-5 border-b border-teal-700">
         <h1 className="text-2xl font-bold flex items-center">
           <span className="w-4 h-4 bg-white rounded-full mr-2"></span>
-          resume.ai
+          AI Career Coach
         </h1>
       </div>
 
@@ -69,7 +71,7 @@ export default function Sidebar() {
             ))}
           </nav>
           <div className="mt-6 pt-4 border-t border-teal-700 text-center text-xs text-teal-300">
-            <p>resume.ai</p>
+            <p>AI Career Coach</p>
             <p>© 2025 All Rights Reserved</p>
           </div>
         </div>
@@ -77,3 +79,4 @@ export default function Sidebar() {
     </aside>
   );
 }
+

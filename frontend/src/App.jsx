@@ -1,26 +1,42 @@
-// src/App.jsx
-
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 
-// Import your page components
+// Corrected Imports
 import LandingPage from './components/LandingPage.jsx';
-import ResumeBuilderPage from './pages/ResumeBuilderPage.jsx';
 import ResumeBuilderStartPage from './pages/ResumeBuilderStartPage.jsx';
+import ResumeBuilderEditorPage from './pages/ResumeBuilderPage.jsx';
+import CareerRoadmapPage from './pages/CareerRoadmapPage.jsx';
+import ResumeAnalyzerPage from './pages/ResumeAnalyzerPage.jsx';
+import CoverLetterPage from './pages/CoverLetterPage.jsx';
+// 1. Added the missing import for DashboardLayout
+import DashboardLayout from './layouts/DashboardLayout.jsx';
+
+// A simple dashboard placeholder component
+const DashboardPage = () => (
+    <div className="text-center">
+        <h1 className="text-4xl font-bold">Welcome to your Dashboard!</h1>
+        <p className="text-gray-600 mt-2">Select a tool from the sidebar to get started.</p>
+    </div>
+);
+
 
 export default function App() {
   return (
     <Routes>
-      {/* The Landing Page will show at the root URL "/" */}
       <Route path="/" element={<LandingPage />} />
 
+      {/* Resume Builder Routes */}
       <Route path="/resume-builder" element={<ResumeBuilderStartPage />} />
+      <Route path="/resume-builder/create" element={<ResumeBuilderEditorPage />} />
 
-      {/* The Resume Builder will show at "/resume-builder" */}
-      <Route path="/resume-builder/create" element={<ResumeBuilderPage />} />
-
-      {/* You can add more routes for other pages here in the future */}
-      {/* Example: <Route path="/cover-letter" element={<CoverLetterPage />} /> */}
+      {/* Other main routes */}
+      <Route path="/career-roadmap" element={<CareerRoadmapPage />} />
+      <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
+      <Route path="/cover-letter" element={<CoverLetterPage />} />
+      
+      {/* The main dashboard route */}
+      <Route path="/dashboard" element={<DashboardLayout><DashboardPage /></DashboardLayout>} />
     </Routes>
   );
 }
+
