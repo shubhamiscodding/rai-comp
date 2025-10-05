@@ -8,6 +8,9 @@ import ResumeBuilderEditorPage from './ResumeBuilderPage.jsx';
 import CareerRoadmapPage from './CareerRoadmapPage.jsx';
 import ResumeAnalyzerPage from './ResumeAnalyzerPage.jsx';
 import CoverLetterPage from './CoverLetterPage.jsx';
+
+import DashboardLayout from '../layouts/DashboardLayout.jsx';
+
 // A simple dashboard placeholder
 const DashboardPage = () => <h1 className="text-4xl font-bold">Welcome to your Dashboard!</h1>;
 
