@@ -11,7 +11,7 @@ export default function DashboardLayout({ children }) {
 
       <main
         className={`flex-1 p-8 transition-all duration-300 ease-in-out ${
-          isSidebarOpen ? 'ml-64' : 'ml-20'
+          isSidebarOpen ? 'ml-62' : 'ml-20'
         }`}
       >
         {children}
