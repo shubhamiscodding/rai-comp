@@ -1,13 +1,19 @@
-// layouts/DashboardLayout.jsx
-
+import React, { useState } from 'react';
 import Sidebar from '../components/Sidebar';
 
 export default function DashboardLayout({ children }) {
+  // 1. State to manage the sidebar's open/closed status
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
   return (
     <div className="flex bg-gray-50 min-h-screen">
-      <Sidebar />
-      <main className="flex-1 ml-64 p-8">
-        {/* The router will place the current page's content here */}
+      <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
+
+      <main
+        className={`flex-1 p-8 transition-all duration-300 ease-in-out ${
+          isSidebarOpen ? 'ml-64' : 'ml-20'
+        }`}
+      >
         {children}
       </main>
     </div>
